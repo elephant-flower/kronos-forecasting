@@ -1,0 +1,54 @@
+data:
+  data_path: "c:/Users/yunjie.xiang/Desktop/PythonProjects/Kronos/finetune_csv/data/bond_yield_finetune.csv"
+  lookback_window: 64
+  predict_window: 10
+  max_context: 512
+  clip: 5.0
+  train_ratio: 0.8
+  val_ratio: 0.2
+  test_ratio: 0.0
+
+training:
+  tokenizer_epochs: 1
+  basemodel_epochs: 1
+  batch_size: 8
+  log_interval: 20
+  num_workers: 0
+  seed: 42
+
+  tokenizer_learning_rate: 0.0002
+  predictor_learning_rate: 0.00002
+
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_weight_decay: 0.1
+  accumulation_steps: 1
+
+model_paths:
+  pretrained_tokenizer: "NeoQuasar/Kronos-Tokenizer-2k"
+  pretrained_predictor: "NeoQuasar/Kronos-mini"
+
+  exp_name: "bond_yield_10y_daily"
+  base_path: "c:/Users/yunjie.xiang/Desktop/PythonProjects/Kronos/finetune_csv/finetuned"
+
+  base_save_path: ""
+  finetuned_tokenizer: ""
+
+  tokenizer_save_name: "tokenizer"
+  basemodel_save_name: "basemodel"
+
+experiment:
+  name: "kronos_bond_yield_finetune"
+  description: "Futures multivariate input, 10Y yield as target close"
+  use_comet: false
+
+  train_tokenizer: true
+  train_basemodel: true
+  skip_existing: false
+
+  pre_trained_tokenizer: true
+  pre_trained_predictor: true
+
+device:
+  use_cuda: true
+  device_id: 0
